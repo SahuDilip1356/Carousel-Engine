@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaralPrivacy — Brand Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:  #121A2E;
+    --green: #07B981;
+    --teal:  #35B6AE;
+    --gold:  #E8AB42;
+    --slate: #334155;
+    --cloud: #F7F9FC;
+    --white: #FFFFFF;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--cloud);
+    color: var(--slate);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; margin: 0; border-radius: 0; }
+  }
+
+  .page {
+    max-width: 1080px;
+    margin: 32px auto;
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 40px rgba(0,0,0,.12);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--navy);
+    padding: 40px 48px 32px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .header-left {}
+  .brand-name {
+    font-family: 'Inter Display', 'Inter', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    line-height: 1;
+  }
+  .brand-name span { color: var(--green); }
+  .tagline {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--teal);
+    font-style: italic;
+    letter-spacing: 0.2px;
+  }
+  .promise-pill {
+    margin-top: 16px;
+    display: inline-block;
+    background: rgba(7,185,129,.15);
+    border: 1px solid var(--green);
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .header-right {
+    text-align: right;
+  }
+  .version-label {
+    font-size: 10px;
+    color: #4A5568;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .version-num {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .domain {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #4A5568;
+  }
+
+  /* ── GRID ── */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+  }
+  .grid-wide { grid-template-columns: 1.4fr 1fr; }
+
+  .section {
+    padding: 28px 32px;
+    border-right: 1px solid #EEF0F4;
+    border-bottom: 1px solid #EEF0F4;
+  }
+  .section:last-child, .section.no-right { border-right: none; }
+  .section.no-bottom { border-bottom: none; }
+  .section.full-width { grid-column: 1 / -1; border-right: none; }
+  .section.navy-bg { background: var(--navy); border-color: transparent; }
+  .section.cloud-bg { background: var(--cloud); }
+
+  .section-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 14px;
+  }
+  .section-label.on-dark { color: var(--teal); }
+
+  /* ── COLOURS ── */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .color-card {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,.06);
+  }
+  .color-swatch {
+    height: 44px;
+  }
+  .color-info {
+    padding: 6px 8px;
+    background: var(--white);
+  }
+  .color-name {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+  .color-hex {
+    font-size: 9px;
+    color: #94A3B8;
+    font-variant-numeric: tabular-nums;
+  }
+  .color-pct {
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--teal);
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .type-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid #F1F5F9;
+  }
+  .type-row:last-child { border-bottom: none; }
+  .type-level { font-size: 9px; font-weight: 700; color: var(--teal); width: 32px; flex-shrink: 0; }
+  .type-example { font-size: 11px; color: var(--navy); flex: 1; }
+  .type-spec { font-size: 9px; color: #94A3B8; text-align: right; white-space: nowrap; }
+  .type-h1 .type-example { font-size: 20px; font-weight: 700; line-height: 1; }
+  .type-h2 .type-example { font-size: 15px; font-weight: 700; }
+  .type-h3 .type-example { font-size: 13px; font-weight: 600; }
+  .type-body .type-example { font-size: 12px; }
+  .type-btn .type-example { font-size: 11px; font-weight: 600; color: var(--green); }
+  .type-label .type-example { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--slate); }
+
+  /* ── VOICE ── */
+  .voice-trait {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid #F1F5F9;
+    align-items: flex-start;
+  }
+  .voice-trait:last-child { border-bottom: none; }
+  .trait-name {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--navy);
+    width: 80px;
+    flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .trait-desc {
+    font-size: 11px;
+    color: var(--slate);
+    line-height: 1.4;
+  }
+
+  /* ── COPY FORMULA ── */
+  .formula-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .formula-step:last-child { margin-bottom: 0; }
+  .step-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-text { font-size: 11px; color: var(--slate); line-height: 1.4; }
+  .step-text strong { color: var(--navy); }
+
+  /* ── BRAND LINES ── */
+  .brand-line {
+    padding: 6px 10px;
+    border-left: 3px solid var(--green);
+    margin-bottom: 7px;
+    font-style: italic;
+    font-size: 11px;
+    color: var(--navy);
+    background: rgba(7,185,129,.05);
+    border-radius: 0 4px 4px 0;
+  }
+  .brand-line:last-child { margin-bottom: 0; }
+
+  /* ── CTA HIERARCHY ── */
+  .cta-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid #F1F5F9;
+  }
+  .cta-row:last-child { border-bottom: none; }
+  .cta-tier {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--teal);
+    width: 60px;
+    flex-shrink: 0;
+  }
+  .cta-btn {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--navy);
+    flex: 1;
+  }
+  .cta-when { font-size: 9px; color: #94A3B8; text-align: right; }
+
+  /* ── NON-NEGOTIABLES ── */
+  .rule {
+    display: flex;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid #F1F5F9;
+    align-items: flex-start;
+    font-size: 11px;
+  }
+  .rule:last-child { border-bottom: none; }
+  .rule-icon { font-size: 11px; flex-shrink: 0; margin-top: 1px; }
+  .rule-text { color: var(--slate); line-height: 1.35; }
+  .rule-text strong { color: var(--navy); }
+
+  /* ── AUDIENCE ── */
+  .audience-card {
+    display: flex;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    background: var(--cloud);
+    align-items: flex-start;
+  }
+  .audience-card:last-child { margin-bottom: 0; }
+  .audience-num {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--green);
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .audience-title { font-size: 11px; font-weight: 600; color: var(--navy); }
+  .audience-note { font-size: 10px; color: #94A3B8; margin-top: 1px; }
+
+  /* ── PLATFORM CHIPS ── */
+  .platform-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .platform-chip {
+    background: var(--cloud);
+    border-radius: 6px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .platform-icon { font-size: 16px; display: block; margin-bottom: 3px; }
+  .platform-name { font-size: 9px; font-weight: 600; color: var(--navy); display: block; margin-bottom: 2px; }
+  .platform-cta { font-size: 8px; color: var(--green); font-weight: 500; }
+
+  /* ── FORBIDDEN ── */
+  .forbidden-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 10px;
+    color: #94A3B8;
+  }
+  .forbidden-row:last-child { border-bottom: none; }
+  .x-mark { color: #C2413A; font-weight: 700; font-size: 12px; flex-shrink: 0; }
+
+  /* ── PROMPT BLOCK ── */
+  .prompt-block {
+    background: var(--navy);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 11px;
+    color: #CBD5E1;
+    line-height: 1.6;
+    border-left: 3px solid var(--green);
+    font-family: 'Inter', monospace;
+  }
+  .prompt-block strong { color: var(--green); }
+
+  /* ── QA ── */
+  .qa-item {
+    display: flex;
+    gap: 8px;
+    font-size: 11px;
+    padding: 4px 0;
+    color: var(--slate);
+    align-items: center;
+  }
+  .qa-box {
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--teal);
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy);
+    padding: 16px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-brand {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .footer-brand span { color: var(--green); }
+  .footer-meta { font-size: 10px; color: #4A5568; }
+  .footer-handle { font-size: 11px; color: var(--teal); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <div class="brand-name">Saral<span>Privacy</span></div>
+      <div class="tagline">Privacy made practical for India.</div>
+      <div class="promise-pill">Verified Digital Trust</div>
+    </div>
+    <div class="header-right">
+      <div class="version-label">Brand Sheet</div>
+      <div class="version-num">v3.0</div>
+      <div class="domain">saralprivacy.com</div>
+    </div>
+  </div>
+
+  <!-- ROW 1: COLOURS + TYPOGRAPHY + VOICE -->
+  <div class="grid">
+
+    <!-- COLOURS -->
+    <div class="section">
+      <div class="section-label">01 — Colour System</div>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background:#121A2E"></div>
+          <div class="color-info">
+            <div class="color-name">Trust Navy</div>
+            <div class="color-hex">#121A2E</div>
+            <div class="color-pct">45%</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background:#07B981"></div>
+          <div class="color-info">
+            <div class="color-name">Verification Green</div>
+            <div class="color-hex">#07B981</div>
+            <div class="color-pct">20%</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background:#35B6AE"></div>
+          <div class="color-info">
+            <div class="color-name">Assurance Teal</div>
+            <div class="color-hex">#35B6AE</div>
+            <div class="color-pct">10%</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background:#E8AB42"></div>
+          <div class="color-info">
+            <div class="color-name">Signal Gold</div>
+            <div class="color-hex">#E8AB42</div>
+            <div class="color-pct">5%</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background:#334155"></div>
+          <div class="color-info">
+            <div class="color-name">Slate 700</div>
+            <div class="color-hex">#334155</div>
+            <div class="color-pct">10%</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background:#F7F9FC;border-bottom:1px solid #E2E8F0"></div>
+          <div class="color-info">
+            <div class="color-name">Cloud 50</div>
+            <div class="color-hex">#F7F9FC</div>
+            <div class="color-pct">10%</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px; font-size:9px; color:#94A3B8; line-height:1.6;">
+        <strong style="color:#C2413A;">Forbidden:</strong> Gold on white &nbsp;·&nbsp; Green bg + Teal text &nbsp;·&nbsp; Navy bg + Slate text &nbsp;·&nbsp; Any gradient as primary bg
+      </div>
+      <div style="margin-top:6px; font-size:9px; color:#334155;">
+        <strong style="color:#07B981;">CTA button (locked):</strong> Green bg + White label — never ghost/outline
+      </div>
+    </div>
+
+    <!-- TYPOGRAPHY -->
+    <div class="section">
+      <div class="section-label">02 — Typography</div>
+      <div style="font-size:9px;color:#94A3B8;margin-bottom:10px;">Inter Display (headings) · Inter (body) · Sentence case always</div>
+
+      <div class="type-row type-h1">
+        <div class="type-level">H1</div>
+        <div class="type-example">Privacy, practical.</div>
+        <div class="type-spec">48px · Bold</div>
+      </div>
+      <div class="type-row type-h2">
+        <div class="type-level">H2</div>
+        <div class="type-example">Know your gaps</div>
+        <div class="type-spec">32px · Bold</div>
+      </div>
+      <div class="type-row type-h3">
+        <div class="type-level">H3</div>
+        <div class="type-example">3 steps to fix it</div>
+        <div class="type-spec">24px · Semibold</div>
+      </div>
+      <div class="type-row type-body">
+        <div class="type-level">Body</div>
+        <div class="type-example">SaralPrivacy helps Indian businesses...</div>
+        <div class="type-spec">16px · Regular</div>
+      </div>
+      <div class="type-row type-btn">
+        <div class="type-level">Button</div>
+        <div class="type-example">Take Free Assessment →</div>
+        <div class="type-spec">16px · Semibold</div>
+      </div>
+      <div class="type-row type-label">
+        <div class="type-level">Label</div>
+        <div class="type-example">Privacy Readiness</div>
+        <div class="type-spec">12px · Medium</div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <div class="section-label" style="margin-bottom:10px;">04 — CTA Hierarchy</div>
+        <div class="cta-row">
+          <div class="cta-tier">Primary</div>
+          <div class="cta-btn">Take Free Assessment</div>
+          <div class="cta-when">Hero / intent</div>
+        </div>
+        <div class="cta-row">
+          <div class="cta-tier">Secondary</div>
+          <div class="cta-btn">Download White Paper</div>
+          <div class="cta-when">Education</div>
+        </div>
+        <div class="cta-row">
+          <div class="cta-tier">Advisory</div>
+          <div class="cta-btn">Get Consultation</div>
+          <div class="cta-when">High-friction</div>
+        </div>
+        <div class="cta-row">
+          <div class="cta-tier">Retention</div>
+          <div class="cta-btn">Save this post</div>
+          <div class="cta-when">LinkedIn</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VOICE -->
+    <div class="section no-right">
+      <div class="section-label">03 — Voice & Tone · 6.5/10 formality</div>
+      <div class="voice-trait">
+        <div class="trait-name">Trustworthy</div>
+        <div class="trait-desc">Specific, never melodramatic. Stable under pressure.</div>
+      </div>
+      <div class="voice-trait">
+        <div class="trait-name">Practical</div>
+        <div class="trait-desc">Turns obligations into checklists and workflows.</div>
+      </div>
+      <div class="voice-trait">
+        <div class="trait-name">Sharp</div>
+        <div class="trait-desc">Names what's broken. Gives the verdict clearly.</div>
+      </div>
+      <div class="voice-trait">
+        <div class="trait-name">Calm</div>
+        <div class="trait-desc">Explains risk without panic. Lowers the pulse rate.</div>
+      </div>
+      <div class="voice-trait">
+        <div class="trait-name">Expert</div>
+        <div class="trait-desc">Earned clarity — not jargon theatre.</div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <div class="section-label" style="margin-bottom:10px;">Copy Formula</div>
+        <div class="formula-step">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Business consequence</strong> — what breaks or is at risk</div>
+        </div>
+        <div class="formula-step">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Why it matters</strong> — trust loss or exposure</div>
+        </div>
+        <div class="formula-step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>3 concrete next steps</strong> — action-verb led</div>
+        </div>
+        <div class="formula-step">
+          <div class="step-num">→</div>
+          <div class="step-text"><strong>CTA</strong> — Take Free Assessment</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid row 1 -->
+
+  <!-- ROW 2: NON-NEGOTIABLES + AUDIENCE + BRAND LINES -->
+  <div class="grid">
+
+    <!-- NON-NEGOTIABLES -->
+    <div class="section">
+      <div class="section-label">05 — Non-Negotiables</div>
+      <div class="rule">
+        <div class="rule-icon">🚫</div>
+        <div class="rule-text">Never use <strong>"legal compliance"</strong> — say <em>privacy readiness</em> or <em>trust standard</em></div>
+      </div>
+      <div class="rule">
+        <div class="rule-icon">✦</div>
+        <div class="rule-text"><strong>One primary action</strong> per page, screen, or slide — always</div>
+      </div>
+      <div class="rule">
+        <div class="rule-icon">→</div>
+        <div class="rule-text"><strong>Lead with business consequence</strong>, then give the fix — not "the law says X"</div>
+      </div>
+      <div class="rule">
+        <div class="rule-icon">Aa</div>
+        <div class="rule-text"><strong>Sentence case</strong> for all headlines — not Title Case, not ALL CAPS</div>
+      </div>
+      <div class="rule">
+        <div class="rule-icon">✦</div>
+        <div class="rule-text"><strong>Active voice</strong> — "Businesses can fix this" not "This can be fixed"</div>
+      </div>
+      <div class="rule">
+        <div class="rule-icon">🤫</div>
+        <div class="rule-text"><strong>No fear-mongering</strong> — explain risk calmly, lower the pulse rate</div>
+      </div>
+      <div class="rule">
+        <div class="rule-icon">🇮🇳</div>
+        <div class="rule-text"><strong>India-first context</strong> — always DPDPA, never GDPR copy-paste</div>
+      </div>
+    </div>
+
+    <!-- AUDIENCE -->
+    <div class="section">
+      <div class="section-label">06 — Audience Priority</div>
+      <div class="audience-card">
+        <div class="audience-num">1</div>
+        <div>
+          <div class="audience-title">Recruitment agencies</div>
+          <div class="audience-note">CV databases · candidate consent · data retention</div>
+        </div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-num">2</div>
+        <div>
+          <div class="audience-title">CA / consulting firms</div>
+          <div class="audience-note">Client data · engagement letters · advisory risk</div>
+        </div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-num">3</div>
+        <div>
+          <div class="audience-title">D2C brands</div>
+          <div class="audience-note">Checkout consent · opt-ins · loyalty data</div>
+        </div>
+      </div>
+      <div style="margin-top:12px;font-size:10px;color:#94A3B8;line-height:1.5;padding:8px 10px;background:#F7F9FC;border-radius:6px;">
+        Write for the <strong style="color:#121A2E;">founder or ops lead</strong> — the person who needs to decide and act, not just learn.
+      </div>
+
+      <div style="margin-top:14px;">
+        <div class="section-label" style="margin-bottom:8px;">Content Franchises</div>
+        <div style="font-size:10px;color:#334155;line-height:1.8;">
+          · DPDPA myth-busters<br>
+          · UI teardowns (consent, forms, opt-ins)<br>
+          · 3-step operational fixes<br>
+          · Industry verdicts (recruitment / CA / D2C)<br>
+          · "What changed this week and what to do"
+        </div>
+      </div>
+    </div>
+
+    <!-- BRAND LINES + FORBIDDEN -->
+    <div class="section no-right">
+      <div class="section-label">07 — Approved Brand Lines</div>
+      <div class="brand-line">Verified Digital Trust.</div>
+      <div class="brand-line">Privacy made practical for India.</div>
+      <div class="brand-line">Simplify DPDPA for Indian business.</div>
+      <div class="brand-line">Turn privacy readiness into customer trust.</div>
+      <div class="brand-line">Know your gaps. Fix what matters. Signal trust.</div>
+
+      <div style="margin-top:16px;">
+        <div class="section-label" style="margin-bottom:8px;">08 — Forbidden Phrases</div>
+        <div class="forbidden-row"><span class="x-mark">✕</span>"Legal compliance"</div>
+        <div class="forbidden-row"><span class="x-mark">✕</span>"Regulatory requirements"</div>
+        <div class="forbidden-row"><span class="x-mark">✕</span>"Data Principal / Fiduciary" (in brand copy)</div>
+        <div class="forbidden-row"><span class="x-mark">✕</span>"Failure to comply will lead to..."</div>
+        <div class="forbidden-row"><span class="x-mark">✕</span>GDPR references for Indian audience</div>
+      </div>
+    </div>
+
+  </div><!-- /grid row 2 -->
+
+  <!-- PLATFORMS ROW -->
+  <div class="section full-width cloud-bg" style="border-bottom:1px solid #EEF0F4;">
+    <div class="section-label">09 — Platform Rules at a Glance</div>
+    <div class="platform-row">
+      <div class="platform-chip">
+        <span class="platform-icon">🌐</span>
+        <span class="platform-name">Website</span>
+        <span class="platform-cta">One promise + one CTA</span>
+      </div>
+      <div class="platform-chip">
+        <span class="platform-icon">💼</span>
+        <span class="platform-name">LinkedIn</span>
+        <span class="platform-cta">Write for saves, not likes</span>
+      </div>
+      <div class="platform-chip">
+        <span class="platform-icon">📊</span>
+        <span class="platform-name">Carousel</span>
+        <span class="platform-cta">8-slide: Hook→Verdict→CTA</span>
+      </div>
+      <div class="platform-chip">
+        <span class="platform-icon">📧</span>
+        <span class="platform-name">Email</span>
+        <span class="platform-cta">Operational subject, green CTA</span>
+      </div>
+      <div class="platform-chip">
+        <span class="platform-icon">💬</span>
+        <span class="platform-name">WhatsApp</span>
+        <span class="platform-cta">Short + checklist-first</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROMPT BLOCK + QA -->
+  <div class="grid" style="grid-template-columns: 1.6fr 1fr;">
+
+    <div class="section no-bottom">
+      <div class="section-label">10 — AI Prompt Block (paste into any LLM)</div>
+      <div class="prompt-block">
+        Write in <strong>SaralPrivacy brand voice</strong>. Make privacy practical for India. Audience: Indian SMB owners and operators in recruitment, CA firms, or D2C. Use plain English, no legalese, no fear theatre. Tone: <strong>trustworthy, practical, sharp, calm, expert</strong>. Lead with business consequence, then give 3 concrete actions. Prefer short paragraphs, strong verdicts, operational framing. Use <strong>"privacy readiness", "trust signal", "what to do next"</strong>. Never use "legal compliance". Default CTA: <strong>"Take Free Assessment"</strong>.
+      </div>
+    </div>
+
+    <div class="section no-right no-bottom">
+      <div class="section-label">11 — Pre-Publish QA</div>
+      <div class="qa-item"><div class="qa-box"></div>Value clear in under 5 seconds?</div>
+      <div class="qa-item"><div class="qa-box"></div>Exactly one primary action?</div>
+      <div class="qa-item"><div class="qa-box"></div>Copy reduces ambiguity, not fear?</div>
+      <div class="qa-item"><div class="qa-box"></div>No "legal compliance" anywhere?</div>
+      <div class="qa-item"><div class="qa-box"></div>Active voice + sentence case?</div>
+      <div class="qa-item"><div class="qa-box"></div>India-first context, not GDPR?</div>
+      <div class="qa-item"><div class="qa-box"></div>Colours follow pairing rules?</div>
+      <div class="qa-item"><div class="qa-box"></div>@saralprivacy on public content?</div>
+      <div class="qa-item"><div class="qa-box"></div>Would a founder forward this?</div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">Saral<span>Privacy</span></div>
+    <div class="footer-meta">Brand System v3.0 · April 2026</div>
+    <div class="footer-handle">@saralprivacy</div>
+  </div>
+
+</div><!-- /page -->
+
+</body>
+</html>
