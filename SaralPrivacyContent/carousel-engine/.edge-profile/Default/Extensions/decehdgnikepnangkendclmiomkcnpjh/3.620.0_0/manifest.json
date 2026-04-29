@@ -1,0 +1,55 @@
+{
+   "action": {
+      "default_icon": {
+         "16": "favicon-16x16.png"
+      },
+      "default_title": "Timeless"
+   },
+   "background": {
+      "service_worker": "./static/js/background.js",
+      "type": "module"
+   },
+   "chrome_url_overrides": {
+      "newtab": "./index.html"
+   },
+   "commands": {
+      "openVc": {
+         "description": "Join meeting",
+         "suggested_key": {
+            "default": "Ctrl+J",
+            "mac": "Command+J"
+         }
+      }
+   },
+   "content_scripts": [ {
+      "css": [ "react-big-calendar.css", "styles.css", "Calendar.css" ],
+      "exclude_matches": [ "*://*.chromiumapp/*" ],
+      "js": [ "./static/js/content-index.js" ],
+      "match_about_blank": true,
+      "matches": [ "http://*/*", "https://*/*" ],
+      "run_at": "document_idle"
+   }, {
+      "js": [ "recorder/gmeetRecorder.js" ],
+      "matches": [ "*://meet.google.com/*-*-*" ],
+      "run_at": "document_start",
+      "world": "MAIN"
+   } ],
+   "description": "Timeless listens to your conversations and spins up the Agent you need at that exact moment.",
+   "host_permissions": [ "\u003Call_urls>" ],
+   "icons": {
+      "128": "favicon-128x128.png",
+      "16": "favicon-16x16.png",
+      "192": "favicon-192x192.png",
+      "48": "favicon-48x48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAh2tvVX4Q9O1h7gz4KBzSQhUYctoS8N/1QMkBfF8/UfAf0wmghz+rMZRWokRt2IMMvvArOgMD3fiN9mY6ybQMAzGYdxeiWLMwC83ouVOY9j/nysRr2fAw86M1BQoDmzkOUi2dPzcTE1RCMsBWya8tbgbrd3famXebkXDfXh1jRStFxepTHtBikENaurF2P96W2sbPK5w9w5yS5/yGqOFKusg0xjMWc1N4mss1QtkCoRBn1CaknlUgdKVEB6m98eYnhxAFiZgbktx5oDLU0k6/v8jTsqZmpLeBBVeIsHgUbioAXBrRARvaV1YiChzQrPGeZsbKjv9D6bOT8/wNFFgnFQIDAQAB",
+   "manifest_version": 3,
+   "name": "Timeless (prev. timeOS), Agentic Meeting Platform",
+   "permissions": [ "background", "cookies", "notifications", "alarms", "storage" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "3.620.0",
+   "web_accessible_resources": [ {
+      "matches": [ "*://*/*" ],
+      "resources": [ "index.html", "integrations", "sounds/upcoming-meeting.mp3", "timeless-logomark.png", "icon-timeless-logo.svg", "fs.js", "recorder/gmeetRecorder.js" ]
+   } ]
+}

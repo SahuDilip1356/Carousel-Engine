@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; form-action 'none';">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <title>Redirecting to timeless.day...</title>
+</head>
+<body>
+
+  <script>
+    (function() {
+      'use strict';
+      
+      const MAX_RETRIES = 2;
+      const RETRY_DELAY = 1000;
+      let retryCount = 0;
+      
+      function validatePath(path) {
+        if (!path || typeof path !== 'string') {
+          return false;
+        }
+        
+        if (!path.startsWith('/')) {
+          return false;
+        }
+        
+        if (path.startsWith('//')) {
+          return false;
+        }
+        
+        if (path.includes('<') || path.includes('>')) {
+          return false;
+        }
+        
+        return true;
+      }
+      
+      function parseQueryParams() {
+        const params = new URLSearchParams(window.location.search);
+        const path = params.get('path') || '/';
+        const originalQuery = params.get('original_query') || '';
+        
+        return { path, originalQuery };
+      }
+      
+      function buildRedirectUrl(path, originalQuery) {
+        if (!validatePath(path)) {
+          console.error('Invalid path detected:', path);
+          return '/';
+        }
+        
+        let finalUrl = path;
+        
+        if (originalQuery) {
+          try {
+            const sanitizedQuery = originalQuery.replace(/[<>]/g, '');
+            finalUrl += '?' + sanitizedQuery;
+          } catch (e) {
+            console.error('Failed to parse query params:', e);
+          }
+        }
+        
+        return finalUrl;
+      }
+      
+      function verifyAuthAndRedirect(params) {
+        fetch('/api/v1/users/', {
+          method: 'GET',
+          credentials: 'same-origin',
+          headers: {
+            'Accept': 'application/json',
+            'Cache-Control': 'no-cache',
+          },
+        })
+        .then(function(response) {
+          if (response.ok) {
+            // Set authentication flag in localStorage
+            try {
+              localStorage.setItem('isAuthenticated', 'true');
+            } catch (e) {
+              console.warn('Failed to set localStorage:', e);
+            }
+            
+            const redirectUrl = buildRedirectUrl(params.path, params.originalQuery);
+            window.location.href = redirectUrl;
+
+          } else if (response.status === 401 || response.status === 403) {
+            console.error('Authentication failed');
+
+            try {
+              localStorage.removeItem('isAuthenticated');
+            } catch (e) {
+              console.warn('Failed to clear localStorage:', e);
+            }
+            
+            window.location.href = '/login?reason=migration_auth_failed';
+          
+          } else {
+            throw new Error('Unexpected response status: ' + response.status);
+          }
+        })
+        .catch(function(error) {
+          console.error('Migration verification failed:', error);
+          
+          try {
+            localStorage.removeItem('isAuthenticated');
+          } catch (e) {
+            console.warn('Failed to clear localStorage:', e);
+          }
+
+          console.error('Unable to verify your session. Redirecting to login...');
+          
+          window.location.href = '/login?reason=migration_verification_failed';
+        });
+      }
+      
+      try {
+        const params = parseQueryParams();
+        
+        if (!validatePath(params.path)) {
+          console.error('Invalid path in URL parameters');
+          window.location.href = '/';
+          return;
+        }
+        
+        verifyAuthAndRedirect(params);
+        
+      } catch (error) {
+        console.error('Critical error during migration:', error);
+        window.location.href = '/login?reason=migration_error';
+      }
+    })();
+  </script>
+</body>
+</html>
+

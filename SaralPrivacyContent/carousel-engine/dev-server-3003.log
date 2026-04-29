@@ -1,0 +1,13 @@
+
+> carousel-engine@0.1.0 dev
+> next dev --port 3003
+
+▲ Next.js 16.2.2 (Turbopack)
+- Local:         http://localhost:3003
+- Network:       http://192.168.1.14:3003
+- Environments: .env.local
+✓ Ready in 2.3s
+
+ GET / 200 in 1739ms (next.js: 957ms, application-code: 782ms)
+ GET / 200 in 103ms (next.js: 9ms, application-code: 93ms)
+ GET / 200 in 179ms (next.js: 9ms, application-code: 170ms)

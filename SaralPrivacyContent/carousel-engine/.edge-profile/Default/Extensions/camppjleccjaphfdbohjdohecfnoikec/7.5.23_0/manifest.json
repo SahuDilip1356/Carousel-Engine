@@ -1,0 +1,153 @@
+{
+   "action": {
+      "default_icon": {
+         "128": "public/logo-128x128.png",
+         "16": "public/logo-16x16.png",
+         "32": "public/logo-32x32.png",
+         "48": "public/logo-48x48.png",
+         "64": "public/logo-64x64.png"
+      },
+      "default_popup": "src/popup/index.html"
+   },
+   "author": "Foyer",
+   "background": {
+      "service_worker": "service-worker-loader.js",
+      "type": "module"
+   },
+   "commands": {
+      "_execute_action": {
+         "description": "Activate Merlin",
+         "suggested_key": {
+            "default": "Ctrl+M",
+            "mac": "Command+M"
+         }
+      },
+      "toggle_merlin": {
+         "description": "Run Merlin. (To be deprecated. Use Activate the extension instead)",
+         "suggested_key": {
+            "default": "Ctrl+Shift+Comma",
+            "mac": "Command+Shift+Comma"
+         }
+      }
+   },
+   "content_scripts": [ {
+      "js": [ "assets/giveFreely.tsx-loader-78ade47d.js" ],
+      "matches": [ "\u003Call_urls>" ],
+      "run_at": "document_idle"
+   }, {
+      "js": [ "assets/doppelgainger.tsx-loader-d3778dc7.js", "assets/twitterStrip.tsx-loader-0caf96e3.js" ],
+      "matches": [ "https://twitter.com/*", "https://x.com/*" ]
+   }, {
+      "js": [ "assets/gdbCodeEditor.ts-loader-b46422f3.js" ],
+      "matches": [ "https://www.onlinegdb.com/*" ]
+   }, {
+      "js": [ "assets/rentryMarkdown.ts-loader-c2a5282a.js" ],
+      "matches": [ "https://rentry.co/*" ]
+   }, {
+      "js": [ "assets/facebookStrip.tsx-loader-6bef0519.js" ],
+      "matches": [ "https://www.facebook.com/*", "https://business.facebook.com/*" ]
+   }, {
+      "css": [ "assets/font-631c4e20.css" ],
+      "js": [ "assets/superGMail.tsx-loader-c02680d5.js" ],
+      "matches": [ "https://mail.google.com/mail/*" ]
+   }, {
+      "css": [ "assets/font-631c4e20.css", "assets/font-631c4e20.css" ],
+      "exclude_matches": [ "https://*.hdblog.it/*" ],
+      "js": [ "assets/merlinIconCTA.tsx-loader-829c1849.js", "assets/blogSummarizer.tsx-loader-e9590ed4.js" ],
+      "matches": [ "https://*/*", "http://*/*", "\u003Call_urls>" ]
+   }, {
+      "css": [ "assets/font-631c4e20.css", "assets/font-631c4e20.css", "assets/font-631c4e20.css" ],
+      "exclude_matches": [ "https://*.hdblog.it/*" ],
+      "js": [ "assets/chatIframe.tsx-loader-daeda8c7.js", "assets/chat.tsx-loader-ed3850e7.js", "assets/merlinUIComponentPortal.tsx-loader-a0154826.js" ],
+      "matches": [ "https://*/*", "http://*/*", "\u003Call_urls>" ],
+      "run_at": "document_start"
+   }, {
+      "css": [ "assets/font-631c4e20.css" ],
+      "exclude_matches": [ "https://*.hdblog.it/*" ],
+      "js": [ "assets/quill.tsx-loader-981538c0.js" ],
+      "matches": [ "https://*/*", "http://*/*", "\u003Call_urls>" ],
+      "run_at": "document_start"
+   }, {
+      "css": [ "assets/font-631c4e20.css" ],
+      "js": [ "assets/youtubeSummarizer.tsx-loader-32b3db9f.js", "assets/youtubeSummaryBtnWithTweetify.tsx-loader-b0fd0c9f.js", "assets/youtubeCommentSectionBtn.tsx-loader-a01323de.js" ],
+      "matches": [ "https://www.youtube.com/*" ]
+   }, {
+      "js": [ "assets/youtube.js-loader-2f742ce1.js" ],
+      "matches": [ "https://www.youtube.com/*" ],
+      "run_at": "document_start",
+      "world": "MAIN"
+   }, {
+      "css": [ "assets/font-631c4e20.css" ],
+      "js": [ "assets/searchGPT.tsx-loader-0d001c37.js" ],
+      "matches": [ "https://www.google.com/search?*", "https://www.bing.com/search?*", "https://search.yahoo.com/search*", "https://*.search.yahoo.com/search*", "https://yandex.com/search/?*", "https://duckduckgo.com/?*", "https://www.baidu.com/s?*" ],
+      "run_at": "document_start"
+   }, {
+      "js": [ "assets/linkedinStrip.tsx-loader-2dabbd1e.js" ],
+      "matches": [ "https://www.linkedin.com/*" ]
+   }, {
+      "exclude_matches": [ "https://*.hdblog.it/*", "https://*.anthropic.com/*", "https://*.shopify.engineering/*", "https://*.facebook.com/*" ],
+      "js": [ "assets/vault.tsx-loader-b78d8eec.js" ],
+      "matches": [ "https://*/*", "http://*/*", "\u003Call_urls>" ],
+      "run_at": "document_start"
+   } ],
+   "default_locale": "en",
+   "description": "__MSG_extensionDescription__",
+   "externally_connectable": {
+      "matches": [ "https://*.getmerlin.in/*", "https://*.foyer.work/*", "http://localhost/*", "https://*.vercel.app/*" ]
+   },
+   "host_permissions": [ "https://*/*" ],
+   "icons": {
+      "128": "public/logo-128x128.png",
+      "16": "public/logo-16x16.png",
+      "32": "public/logo-32x32.png",
+      "48": "public/logo-48x48.png",
+      "64": "public/logo-64x64.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2a6FF0Th4JsBMe1FecVgnuco8lM0ZSVibzthkdimeyjjx7K/hxkljoJVC9AKlk1fBmJKkDsr9VbLJKboP/2uN8kISn/iHgiBtmQRQEU0T0UgZKx8D10YeneZOIvpoAmM8MyEojJgkSgxn0632vEXYotur84Z8NPn3p51fNYh+UYL/fHcsNJSeGLQdtQqrlVtR+sIJ0MsLuSq/BKSEjFRvVXFaftMZfEUo7M1tcQ6rYGpcMIZSeTAlWR0cilo3sah0SlMO8k8ntzHjAmanISOMJ3j7W2NAR6bph1R3lC36biOj3GTIS+D5jY3GVDRfaHX8WwKM2yskrussyhMew9s1wIDAQAB",
+   "manifest_version": 3,
+   "name": "__MSG_extensionName__",
+   "permissions": [ "storage", "webRequest", "webNavigation", "tabs", "contextMenus" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "7.5.23",
+   "web_accessible_resources": [ {
+      "matches": [ "\u003Call_urls>", "http://*/*", "https://*/*" ],
+      "resources": [ "src/iframe/chat/index.html", "assets/Sentient-Variable-e0c1b99d.woff2", "assets/localStorage-45bdf707.js", "assets/client-c63e759b.js", "assets/browserPolyfillWrapper-96b26d3b.js", "assets/reactQueryProviderExtension-11ca57b1.js", "assets/tooltip-87dec269.js", "assets/select-28dc6153.js", "assets/themeContext-2527c799.js", "assets/chatIframe-b7efd60b.js", "assets/merlin-logo-188e1e8f.js", "assets/button-54eeada0.js", "assets/analytics-11ea026c.js", "assets/index-eb513336.js", "assets/useTranslation-0fa450b7.js", "assets/useSSE-b6e3115a.js", "assets/motion-9d5cccb7.js", "assets/createReactComponent-e7735beb.js", "assets/helper-30f45948.js", "assets/index-8db180e9.js", "assets/persist-4b6dccac.js", "assets/index-08bf4bc8.js", "assets/index-a39af177.js", "assets/IconCheck-351d874c.js", "assets/index-135d4e99.js", "assets/i18n-c4f3beac.js", "assets/index-b3a835b0.js", "assets/webAccess-3eca220c.js", "assets/backend-5f902b32.js", "assets/debounce-c70d88e0.js", "assets/utils-5cf52e6d.js", "assets/types-555cb1f4.js", "assets/accordion-df28071f.js", "assets/IconArrowUpRight-1e182a50.js", "assets/IconLoader-5b1e6086.js", "assets/IconArrowLeft-32fe3fc9.js", "assets/chatIframe.tsx-241cc24d.js", "assets/merlinIconCTA.tsx-57fde165.js", "assets/foyerLogo-609406cf.js", "assets/index-79d2b2ad.js", "assets/vault.helpers-7c06bf71.js", "assets/cloudFunctions-afd04039.js", "assets/cache-b6c2d797.js", "assets/blogSummarizer.tsx-77d736b9.js", "assets/chat.tsx-9b59b8d0.js", "assets/merlinUIComponentPortal.tsx-6593cabd.js", "assets/face-in-cloud-b59024d8.gif", "assets/lightning-fb31413a.gif", "assets/index-f33256a3.js", "assets/avatar-39278fd4.js", "assets/IconPlus-8a63fc2b.js", "assets/textarea-a7fb1921.js", "assets/quill.tsx-1d84256f.js", "assets/command-bdbb08c1.js", "assets/loader-circle-61690e2f.js", "assets/vault.tsx-27ea710d.js" ],
+      "use_dynamic_url": false
+   }, {
+      "matches": [ "\u003Call_urls>" ],
+      "resources": [ "assets/giveFreely.tsx-848c4c94.js" ],
+      "use_dynamic_url": false
+   }, {
+      "matches": [ "https://twitter.com/*", "https://x.com/*" ],
+      "resources": [ "assets/doppelgainger-banner-37b67acc.png", "assets/localStorage-45bdf707.js", "assets/client-c63e759b.js", "assets/reactQueryProviderExtension-11ca57b1.js", "assets/themeContext-2527c799.js", "assets/index-8db180e9.js", "assets/index-eb513336.js", "assets/useUrlChange-2521ee5a.js", "assets/i18n-c4f3beac.js", "assets/browserPolyfillWrapper-96b26d3b.js", "assets/analytics-11ea026c.js", "assets/useTranslation-0fa450b7.js", "assets/createReactComponent-e7735beb.js", "assets/index-b1f7253f.js", "assets/IconArrowUpRight-1e182a50.js", "assets/IconReload-c6ec0cdd.js", "assets/motion-9d5cccb7.js", "assets/cache-b6c2d797.js", "assets/debounce-c70d88e0.js", "assets/persist-4b6dccac.js", "assets/doppelgainger.tsx-2fb65cb2.js", "assets/index-0c0a7a4b.js", "assets/IconCheck-351d874c.js", "assets/index-b3a835b0.js", "assets/index-79d2b2ad.js", "assets/backend-5f902b32.js", "assets/button-54eeada0.js", "assets/useSSE-b6e3115a.js", "assets/helper-30f45948.js", "assets/IconLoader-5b1e6086.js", "assets/index-f33256a3.js", "assets/foyerLogo-609406cf.js", "assets/IconArrowLeft-32fe3fc9.js", "assets/twitterStrip.tsx-8ed98dbc.js" ],
+      "use_dynamic_url": false
+   }, {
+      "matches": [ "https://www.onlinegdb.com/*" ],
+      "resources": [ "assets/localStorage-45bdf707.js", "assets/index-eb513336.js", "assets/browserPolyfillWrapper-96b26d3b.js", "assets/gdbCodeEditor.ts-d3c07309.js" ],
+      "use_dynamic_url": false
+   }, {
+      "matches": [ "https://rentry.co/*" ],
+      "resources": [ "assets/localStorage-45bdf707.js", "assets/index-eb513336.js", "assets/browserPolyfillWrapper-96b26d3b.js", "assets/rentryMarkdown.ts-2831348e.js" ],
+      "use_dynamic_url": false
+   }, {
+      "matches": [ "https://business.facebook.com/*", "https://www.facebook.com/*" ],
+      "resources": [ "assets/localStorage-45bdf707.js", "assets/client-c63e759b.js", "assets/browserPolyfillWrapper-96b26d3b.js", "assets/reactQueryProviderExtension-11ca57b1.js", "assets/index-0c0a7a4b.js", "assets/index-b3a835b0.js", "assets/cloudFunctions-afd04039.js", "assets/index-b1f7253f.js", "assets/helper-30f45948.js", "assets/useTranslation-0fa450b7.js", "assets/IconCheck-351d874c.js", "assets/useSSE-b6e3115a.js", "assets/motion-9d5cccb7.js", "assets/IconReload-c6ec0cdd.js", "assets/IconArrowLeft-32fe3fc9.js", "assets/themeContext-2527c799.js", "assets/index-8db180e9.js", "assets/index-eb513336.js", "assets/persist-4b6dccac.js", "assets/index-79d2b2ad.js", "assets/backend-5f902b32.js", "assets/button-54eeada0.js", "assets/analytics-11ea026c.js", "assets/index-f33256a3.js", "assets/foyerLogo-609406cf.js", "assets/createReactComponent-e7735beb.js", "assets/types-555cb1f4.js", "assets/cache-b6c2d797.js", "assets/IconLoader-5b1e6086.js", "assets/facebookStrip.tsx-7c4870b0.js" ],
+      "use_dynamic_url": false
+   }, {
+      "matches": [ "https://mail.google.com/*" ],
+      "resources": [ "assets/face-in-cloud-b59024d8.gif", "assets/lightning-fb31413a.gif", "assets/Sentient-Variable-e0c1b99d.woff2", "assets/localStorage-45bdf707.js", "assets/client-c63e759b.js", "assets/browserPolyfillWrapper-96b26d3b.js", "assets/reactQueryProviderExtension-11ca57b1.js", "assets/foyerLogo-609406cf.js", "assets/button-54eeada0.js", "assets/index-a39af177.js", "assets/select-28dc6153.js", "assets/themeContext-2527c799.js", "assets/index-eb513336.js", "assets/textarea-a7fb1921.js", "assets/avatar-39278fd4.js", "assets/analytics-11ea026c.js", "assets/useSSE-b6e3115a.js", "assets/index-135d4e99.js", "assets/index-79d2b2ad.js", "assets/useTranslation-0fa450b7.js", "assets/IconCheck-351d874c.js", "assets/motion-9d5cccb7.js", "assets/createReactComponent-e7735beb.js", "assets/backend-5f902b32.js", "assets/index-8db180e9.js", "assets/persist-4b6dccac.js", "assets/index-08bf4bc8.js", "assets/index-b3a835b0.js", "assets/superGMail.tsx-a2c264f6.js" ],
+      "use_dynamic_url": false
+   }, {
+      "matches": [ "https://www.youtube.com/*" ],
+      "resources": [ "assets/Sentient-Variable-e0c1b99d.woff2", "assets/localStorage-45bdf707.js", "assets/client-c63e759b.js", "assets/browserPolyfillWrapper-96b26d3b.js", "assets/reactQueryProviderExtension-11ca57b1.js", "assets/index-a39af177.js", "assets/index-b3a835b0.js", "assets/select-28dc6153.js", "assets/analytics-11ea026c.js", "assets/tooltip-87dec269.js", "assets/accordion-df28071f.js", "assets/button-54eeada0.js", "assets/index-eb513336.js", "assets/helpers-4e41e5a0.js", "assets/chatIframe-b7efd60b.js", "assets/utils-5cf52e6d.js", "assets/useTranslation-0fa450b7.js", "assets/loader-circle-61690e2f.js", "assets/IconCheck-351d874c.js", "assets/motion-9d5cccb7.js", "assets/helper-30f45948.js", "assets/saveToVaultButton-99841f98.js", "assets/avatar-39278fd4.js", "assets/command-bdbb08c1.js", "assets/createReactComponent-e7735beb.js", "assets/IconArrowUpRight-1e182a50.js", "assets/index-79d2b2ad.js", "assets/index-08bf4bc8.js", "assets/index-135d4e99.js", "assets/useSSE-b6e3115a.js", "assets/debounce-c70d88e0.js", "assets/IconLoader-5b1e6086.js", "assets/index-8db180e9.js", "assets/persist-4b6dccac.js", "assets/i18n-c4f3beac.js", "assets/themeContext-2527c799.js", "assets/merlin-logo-188e1e8f.js", "assets/webAccess-3eca220c.js", "assets/backend-5f902b32.js", "assets/IconArrowLeft-32fe3fc9.js", "assets/types-555cb1f4.js", "assets/chatIframe.tsx-241cc24d.js", "assets/youtubeSummarizer.tsx-e8fce4b1.js", "assets/foyerLogo-609406cf.js", "assets/youtubeSummaryBtnWithTweetify.tsx-b8e9679b.js", "assets/youtubeCommentSectionBtn.tsx-39aa8329.js", "assets/youtube.js-a333f8de.js" ],
+      "use_dynamic_url": false
+   }, {
+      "matches": [ "https://*.search.yahoo.com/*", "https://duckduckgo.com/*", "https://search.yahoo.com/*", "https://www.baidu.com/*", "https://www.bing.com/*", "https://www.google.com/*", "https://yandex.com/*" ],
+      "resources": [ "assets/Sentient-Variable-e0c1b99d.woff2", "assets/localStorage-45bdf707.js", "assets/client-c63e759b.js", "assets/browserPolyfillWrapper-96b26d3b.js", "assets/reactQueryProviderExtension-11ca57b1.js", "assets/index-a39af177.js", "assets/themeContext-2527c799.js", "assets/helper-30f45948.js", "assets/button-54eeada0.js", "assets/chatIframe-b7efd60b.js", "assets/IconCheck-351d874c.js", "assets/IconLoader-5b1e6086.js", "assets/select-28dc6153.js", "assets/analytics-11ea026c.js", "assets/webAccess-3eca220c.js", "assets/useSSE-b6e3115a.js", "assets/useTranslation-0fa450b7.js", "assets/motion-9d5cccb7.js", "assets/saveToVaultButton-99841f98.js", "assets/i18n-c4f3beac.js", "assets/merlin-logo-188e1e8f.js", "assets/avatar-39278fd4.js", "assets/command-bdbb08c1.js", "assets/index-eb513336.js", "assets/index-b1f7253f.js", "assets/index-135d4e99.js", "assets/index-79d2b2ad.js", "assets/index-8db180e9.js", "assets/persist-4b6dccac.js", "assets/index-08bf4bc8.js", "assets/createReactComponent-e7735beb.js", "assets/index-b3a835b0.js", "assets/debounce-c70d88e0.js", "assets/backend-5f902b32.js", "assets/utils-5cf52e6d.js", "assets/types-555cb1f4.js", "assets/tooltip-87dec269.js", "assets/accordion-df28071f.js", "assets/IconArrowUpRight-1e182a50.js", "assets/IconArrowLeft-32fe3fc9.js", "assets/chatIframe.tsx-241cc24d.js", "assets/searchGPT.tsx-00db192c.js" ],
+      "use_dynamic_url": false
+   }, {
+      "matches": [ "https://www.linkedin.com/*" ],
+      "resources": [ "assets/localStorage-45bdf707.js", "assets/client-c63e759b.js", "assets/browserPolyfillWrapper-96b26d3b.js", "assets/reactQueryProviderExtension-11ca57b1.js", "assets/index-0c0a7a4b.js", "assets/helper-30f45948.js", "assets/useUrlChange-2521ee5a.js", "assets/useTranslation-0fa450b7.js", "assets/themeContext-2527c799.js", "assets/index-8db180e9.js", "assets/index-eb513336.js", "assets/IconCheck-351d874c.js", "assets/persist-4b6dccac.js", "assets/index-b3a835b0.js", "assets/index-79d2b2ad.js", "assets/backend-5f902b32.js", "assets/button-54eeada0.js", "assets/useSSE-b6e3115a.js", "assets/createReactComponent-e7735beb.js", "assets/motion-9d5cccb7.js", "assets/index-b1f7253f.js", "assets/analytics-11ea026c.js", "assets/index-f33256a3.js", "assets/foyerLogo-609406cf.js", "assets/IconArrowLeft-32fe3fc9.js", "assets/IconReload-c6ec0cdd.js", "assets/IconLoader-5b1e6086.js", "assets/linkedinStrip.tsx-639893ee.js" ],
+      "use_dynamic_url": false
+   } ]
+}

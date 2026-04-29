@@ -1,0 +1,225 @@
+#time-os-root .rbc-header {
+    font-weight: 600;
+    line-height: 1.75;
+    white-space: normal;
+    border: none;
+    user-select: none;
+    padding: 0;
+    overflow: hidden;
+}
+
+#time-os-root .rbc-event-label {
+    display: none;
+}
+
+#time-os-root .rbc-time-view .rbc-row {
+    box-sizing: border-box;
+    height: 32px;
+    min-height: 32px;
+    max-height: 32px;
+}
+
+#time-os-root .rbc-row-content .rbc-row {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 2px;
+}
+
+#time-os-root .rbc-today {
+    background-color: transparent;
+}
+
+#time-os-root .rbc-row-bg > div:last-child {
+    border-right: none;
+}
+
+#time-os-root .rbc-timeslot-group {
+    min-height: 45px;
+    border-bottom: none;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+#time-os-root .rbc-time-content {
+    border-top-width: 0;
+    z-index: 5;
+    overflow-x: hidden;
+}
+
+#time-os-root .rbc-day-event .rbc-event-content {
+    margin-left: 4px;
+}
+
+#time-os-root .rbc-day-slot .rbc-time-slot {
+    border-top-width: 0;
+    display: none;
+}
+
+#time-os-root .rbc-time-view {
+    height: 100%;
+    border: none;
+    margin-top: 0;
+}
+
+#time-os-root .rbc-row-bg .rbc-day-bg {
+    height: 100%;
+}
+
+#time-os-root .rbc-header + .rbc-header {
+    overflow: hidden;
+}
+
+#time-os-root .rbc-current-time-indicator:before {
+    content: '';
+}
+
+#time-os-root .rbc-current-time-indicator:after {
+    content: '';
+}
+
+#time-os-root .rbc-time-slot {
+    display: flex;
+    justify-content: center;
+    flex: 1 0;
+}
+
+#time-os-root .rbc-time-header {
+    top: 0;
+    position: sticky;
+    z-index: 11;
+}
+
+#time-os-root .rbc-event {
+    padding: 0;
+    color: inherit;
+    z-index: 6;
+    background-color: transparent !important;
+}
+
+#time-os-root .rbc-addons-dnd-resize-ew-anchor:first-child {
+    left: 2px !important;
+}
+
+#time-os-root .rbc-event:focus {
+    outline: none;
+}
+
+#time-os-root .rbc-label {
+    font-weight: 500;
+    font-size: 10px;
+}
+
+#time-os-root .rbc-day-slot .rbc-events-container {
+    border: none;
+    margin-right: 12px;
+    margin-left: 1px;
+    margin-top: 2px;
+}
+
+#time-os-root .rbc-time-gutter .rbc-time-slot {
+    border-bottom-width: 0;
+    user-select: none;
+    opacity: 0;
+}
+
+#time-os-root .rbc-time-gutter .rbc-time-slot:hover {
+    opacity: 1;
+}
+
+#time-os-root .rbc-time-gutter.rbc-time-column .rbc-label {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 0;
+    line-height: 24px;
+}
+
+#time-os-root .rbc-addons-dnd .rbc-addons-dnd-resize-ew-anchor {
+    top: 40%;
+}
+
+#time-os-root .rbc-time-header-gutter {
+    z-index: 5;
+    padding: 0;
+    width: 40px;
+}
+
+#time-os-root .rbc-time-gutter.rbc-time-column {
+    width: 40px;
+}
+
+#time-os-root .rbc-day-slot .rbc-event, .rbc-day-slot .rbc-background-event {
+    border: none;
+}
+
+#time-os-root .rbc-day-slot .rbc-event {
+    border: none;
+    min-height: 16px;
+    margin-left: 1px;
+    margin-top: 1px;
+    background-color: transparent;
+    overflow: inherit;
+}
+
+
+#time-os-root .rbc-time-gutter .rbc-time-slot {
+}
+
+#time-os-root .rbc-time-content > * + * > * {
+    border-left: none;
+}
+
+#time-os-root .rbc-time-header-cell-single-day {
+    display: flex;
+    height: 100% !important;
+}
+/*noinspection CssInvalidPropertyValue*/
+#time-os-root .rbc-allday-cell {
+    max-height: 170px;
+    overflow-y: overlay;
+    overflow-x: hidden;
+    background-repeat: no-repeat;
+    background-color: white;
+    background-size: 100% 40px, 100% 40px, 100% 8px, 100% 8px;
+    background-attachment: local, local, scroll, scroll;
+
+}
+
+#time-os-root .rbc-allday-cell:hover::-webkit-scrollbar {
+    width: 6px;
+    opacity: 1;
+}
+
+#time-os-root .rbc-allday-cell:hover::-webkit-scrollbar-track {
+    background-color: transparent;
+    border-radius: 8px;
+    opacity: 1;
+}
+
+#time-os-root .rbc-allday-cell:hover::-webkit-scrollbar-thumb {
+    transition: all ease-in-out 0.5s;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    opacity: 1;
+}
+
+#time-os-root .rbc-allday-cell::-webkit-scrollbar {
+    transition: all ease-in-out 0.5s;
+    opacity: 0;
+    background-color: transparent;
+}
+
+#time-os-root .rbc-allday-cell::-webkit-scrollbar-track {
+    transition: all ease-in-out 0.5s;
+    opacity: 0;
+    background-color: transparent;
+}
+
+#time-os-root .rbc-allday-cell::-webkit-scrollbar-thumb {
+    transition: all ease-in-out 0.5s;
+    opacity: 0;
+    background-color: transparent;
+}
+
+#time-os-root .rbc-event-allday {
+    min-height: 10px;
+}
